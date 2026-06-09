@@ -1,0 +1,119 @@
+*{ 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+} 
+
+body { 
+    font-family: Arial, sans-serif; 
+    background: #eeebc0; 
+    padding: 20px; 
+} 
+
+
+.contenedor { 
+    display: grid; 
+    gap: 15px; 
+    grid-template-areas: 
+        "header header" 
+        "nav nav" 
+        "main aside" 
+        "footer footer"; 
+    grid-template-columns: 2fr 1fr; 
+
+  grid-template-rows: auto auto 1fr auto;  
+    justify-items: stretch;                  
+    align-items: stretch;
+
+} 
+
+
+.header { 
+    grid-area: header; 
+    background: #7d18cf; 
+    color: white; 
+    padding: 20px; 
+    text-align: center; 
+} 
+
+.nav { 
+    grid-area: nav; 
+    background: #2f3a52; 
+    padding: 15px; 
+    display: flex; 
+    gap: 15px; 
+    justify-content: center; 
+} 
+
+.nav a { 
+    color: white; 
+    text-decoration: none; 
+    font-weight: bold;
+} 
+
+.nav a:hover {
+    text-decoration: underline;
+}
+
+.main { 
+    grid-area: main; 
+    background: rgb(241, 229, 229); 
+    padding: 20px; 
+    border-radius: 4px;
+} 
+
+.aside { 
+    grid-area: aside; 
+    background: #cb9dd6; 
+    padding: 20px; 
+    border-radius: 4px;
+} 
+
+.footer { 
+    grid-area: footer; 
+    background: #34435a; 
+    color: white; 
+    text-align: center; 
+    padding: 15px; 
+    border-radius: 4px;
+} 
+
+
+.tarjetas { 
+    margin-top: 20px; 
+    display: grid; 
+    grid-template-columns: repeat(3, 1fr); 
+    gap: 10px; 
+} 
+
+.card { 
+    background: #cc99ee; 
+    padding: 25px; 
+    text-align: center; 
+    font-weight: bold; 
+    border-radius: 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+} 
+
+
+@media (max-width: 768px) { 
+    .contenedor { 
+        grid-template-areas: 
+            "header" 
+            "nav" 
+            "main" 
+            "aside" 
+            "footer"; 
+        grid-template-columns: 1fr; 
+    } 
+
+    .tarjetas { 
+        grid-template-columns: 1fr; 
+    } 
+
+    .nav { 
+        flex-direction: column; 
+        align-items: center; 
+        gap: 10px;
+    } 
+}
